@@ -20,7 +20,10 @@ builder.Services.AddDbContext<ELearningDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 // Add AutoMapper
-builder.Services.AddAutoMapper(typeof(MappingProfile));
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddProfile<MappingProfile>();
+});
 
 // Add application services
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();

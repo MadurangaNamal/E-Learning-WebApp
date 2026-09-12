@@ -8,9 +8,9 @@ namespace ELearning.Application.Services;
 /// <typeparam name="TEntity">Entity type</typeparam>
 /// <typeparam name="TDto">DTO type</typeparam>
 /// <typeparam name="TKey">Primary key type</typeparam>
-public interface IGenericService<TEntity, TDto, TKey> 
-    where TEntity : class, IEntity<TKey> 
-    where TDto : class 
+public interface IGenericService<TEntity, TDto, TKey>
+    where TEntity : class, IEntity<TKey>
+    where TDto : class
     where TKey : struct
 {
     Task<TDto?> GetByIdAsync(TKey id, CancellationToken cancellationToken = default);

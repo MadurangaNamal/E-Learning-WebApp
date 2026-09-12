@@ -10,8 +10,8 @@ namespace ELearning.Infrastructure.Repositories;
 /// </summary>
 /// <typeparam name="TEntity">Entity type</typeparam>
 /// <typeparam name="TKey">Primary key type</typeparam>
-public class Repository<TEntity, TKey> : IRepository<TEntity, TKey> 
-    where TEntity : class, IEntity<TKey> 
+public class Repository<TEntity, TKey> : IRepository<TEntity, TKey>
+    where TEntity : class, IEntity<TKey>
     where TKey : struct
 {
     protected readonly ELearningDbContext _context;
@@ -84,7 +84,7 @@ public class Repository<TEntity, TKey> : IRepository<TEntity, TKey>
 /// Generic repository implementation with int key
 /// </summary>
 /// <typeparam name="TEntity">Entity type</typeparam>
-public class Repository<TEntity> : Repository<TEntity, int>, IRepository<TEntity> 
+public class Repository<TEntity> : Repository<TEntity, int>, IRepository<TEntity>
     where TEntity : class, IEntity<int>
 {
     public Repository(ELearningDbContext context) : base(context)

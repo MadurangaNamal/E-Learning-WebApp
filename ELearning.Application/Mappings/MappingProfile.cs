@@ -64,8 +64,8 @@ public class MappingProfile : Profile
             })))
             .ForMember(dest => dest.CompletedLessonCount, opt => opt.MapFrom(src => src.LessonProgress.Count(lp => lp.IsCompleted)))
             .ForMember(dest => dest.TotalLessonCount, opt => opt.MapFrom(src => src.Course!.Lessons.Count(l => !l.IsDeleted)))
-            .ForMember(dest => dest.ProgressPercentage, opt => opt.MapFrom(src => 
-                src.Course!.Lessons.Count(l => !l.IsDeleted) > 0 
+            .ForMember(dest => dest.ProgressPercentage, opt => opt.MapFrom(src =>
+                src.Course!.Lessons.Count(l => !l.IsDeleted) > 0
                     ? (int)((double)src.LessonProgress.Count(lp => lp.IsCompleted) / src.Course.Lessons.Count(l => !l.IsDeleted) * 100)
                     : 0));
     }

@@ -79,6 +79,8 @@ public class ELearningDbContext : DbContext
             entity.HasIndex(e => new { e.StudentId, e.CourseId }).IsUnique();
             entity.HasIndex(e => e.Status);
             entity.HasQueryFilter(e => !e.IsDeleted);
+            entity.Property(e => e.GradePercentage)
+                .HasPrecision(5, 2);
         });
 
         // LessonProgress configuration
@@ -92,7 +94,7 @@ public class ELearningDbContext : DbContext
             entity.HasOne(e => e.Lesson)
                 .WithMany(l => l.StudentProgress)
                 .HasForeignKey(e => e.LessonId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
             entity.HasIndex(e => new { e.EnrollmentId, e.LessonId }).IsUnique();
             entity.HasQueryFilter(e => !e.IsDeleted);
         });

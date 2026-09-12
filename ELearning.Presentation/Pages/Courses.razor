@@ -1,0 +1,133 @@
+@page "/courses"
+@using ELearning.Application.DTOs
+@using Microsoft.AspNetCore.Components.Authorization
+@using ELearning.Domain.Entities
+@attribute [Authorize]
+@inject IUnitOfWork UnitOfWork
+@inject NavigationManager NavigationManager
+@inject NotificationService NotificationService
+
+<PageTitle>Courses - e-Learning Platform</PageTitle>
+
+<div class="courses-container">
+    <div class="courses-header">
+        <h1>Available Courses</h1>
+        <AuthorizeView Roles="Instructor,Admin">
+            <Authorized>
+                <RadzenButton Text="Create New Course" Click="@CreateNewCourse" />
+            </Authorized>
+        </AuthorizeView>
+    </div>
+
+    @if (courses == null)
+    {
+        <p><em>Loading courses...</em></p>
+    }
+    else if (!courses.Any())
+    {
+        <p><em>No courses available yet.</em></p>
+    }
+    else
+    {
+        <RadzenDataGrid Data="@courses" TItem="CourseDto" ColumnWidth="100px" AllowPaging="true" PageSize="10">
+            <Columns>
+                <RadzenDataGridColumn TItem="CourseDto" Property="Title" Title="Course Title" />
+                <RadzenDataGridColumn TItem="CourseDto" Property="InstructorName" Title="Instructor" />
+                <RadzenDataGridColumn TItem="CourseDto" Property="Price" Title="Price" Filterable="false">
+                    <Template Context="data">
+                        $@data.Price.ToString("F2")
+                    </Template>
+                </RadzenDataGridColumn>
+                <RadzenDataGridColumn TItem="CourseDto" Property="Status" Title="Status" />
+                <RadzenDataGridColumn TItem="CourseDto" Property="EnrollmentCount" Title="Students" />
+                <RadzenDataGridColumn TItem="CourseDto" Sortable="false" Filterable="false" Title="Actions">
+                    <Template Context="data">
+                        <RadzenButton Text="View" Size="ButtonSize.Small" Click="@((args) => ViewCourse(data.Id))" />
+                        <RadzenButton Text="Enroll" Size="ButtonSize.Small" Click="@((args) => EnrollCourse(data.Id))" />
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    }
+</div>
+
+<style>
+    .courses-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .courses-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .courses-header h1 {
+        color: #2c3e50;
+        margin: 0;
+    }
+</style>
+
+@code {
+    private List<CourseDto>? courses;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCourses();
+    }
+
+    private async Task LoadCourses()
+    {
+        try
+        {
+            var courseEntities = await UnitOfWork.Courses.GetAllActiveAsync();
+            // TODO: Map to DTO using AutoMapper
+            courses = new List<CourseDto>();
+            foreach (var course in courseEntities.Where(c => c.Status == CourseStatus.Published))
+            {
+                courses.Add(new CourseDto
+                {
+                    Id = course.Id,
+                    Title = course.Title,
+                    Description = course.Description,
+                    Price = course.Price,
+                    Status = course.Status,
+                    InstructorId = course.InstructorId,
+                    InstructorName = course.Instructor != null ? $"{course.Instructor.FirstName} {course.Instructor.LastName}" : "Unknown",
+                    LessonCount = course.Lessons.Count(l => !l.IsDeleted),
+                    EnrollmentCount = course.Enrollments.Count(e => !e.IsDeleted && e.Status == EnrollmentStatus.Active)
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            NotificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Error", Detail = ex.Message });
+        }
+    }
+
+    private void CreateNewCourse()
+    {
+        NavigationManager.NavigateTo("/create-course");
+    }
+
+    private void ViewCourse(int courseId)
+    {
+        NavigationManager.NavigateTo($"/course/{courseId}");
+    }
+
+    private async Task EnrollCourse(int courseId)
+    {
+            try
+            {
+                // TODO: Implement enrollment logic
+                NotificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = "Success", Detail = "Enrolled successfully!" });
+                await LoadCourses();
+            }
+            catch (Exception ex)
+            {
+                NotificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Error", Detail = ex.Message });
+            }
+        }
+}

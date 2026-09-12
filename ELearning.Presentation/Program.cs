@@ -80,13 +80,22 @@ app.UseAuthorization();
 app.MapRazorComponents<ELearning.Presentation.App>()
     .AddInteractiveServerRenderMode();
 
-app.MapGet("/login", async (HttpContext context) =>
+app.MapGet("/login", async (HttpContext context, string? provider) =>
 {
-    await context.ChallengeAsync(GoogleDefaults.AuthenticationScheme,
-        new Microsoft.AspNetCore.Authentication.AuthenticationProperties
-        {
-            RedirectUri = "/"
-        });
+    if (string.IsNullOrEmpty(provider))
+    {
+        // Just serve the login page (Blazor will handle it)
+        return;
+    }
+
+    if (provider.ToLower() == "google")
+    {
+        await context.ChallengeAsync(GoogleDefaults.AuthenticationScheme,
+            new Microsoft.AspNetCore.Authentication.AuthenticationProperties
+            {
+                RedirectUri = "/"
+            });
+    }
 });
 
 app.MapGet("/logout", async (HttpContext context) =>

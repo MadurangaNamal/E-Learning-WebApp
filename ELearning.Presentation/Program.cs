@@ -1,6 +1,7 @@
 using ELearning.Application.Interfaces;
 using ELearning.Application.Mappings;
 using ELearning.Infrastructure.Data;
+using ELearning.Infrastructure.Data.Seeding;
 using ELearning.Infrastructure.UnitOfWork;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -27,6 +28,10 @@ builder.Services.AddAutoMapper(cfg =>
 
 // Add application services
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<IDataSeeder, DataSeeder>();
+
+// Add Radzen components
+builder.Services.AddRadzenComponents();
 
 // Add Radzen services
 builder.Services.AddScoped<DialogService>();
@@ -59,9 +64,8 @@ var app = builder.Build();
 // Apply migrations and seed data
 using (var scope = app.Services.CreateScope())
 {
-    var context = scope.ServiceProvider.GetRequiredService<ELearningDbContext>();
-    context.Database.Migrate();
-    SeedData(context);
+    var seeder = scope.ServiceProvider.GetRequiredService<IDataSeeder>();
+    await seeder.SeedAsync();
 }
 
 // Configure the HTTP request pipeline
@@ -104,22 +108,5 @@ app.MapGet("/logout", async (HttpContext context) =>
     context.Response.Redirect("/");
 });
 
-app.Run();
+await app.RunAsync();
 
-static void SeedData(ELearningDbContext context)
-{
-    if (!context.Users.Any())
-    {
-        // Seed initial data
-        context.Users.Add(new ELearning.Domain.Entities.User
-        {
-            Email = "instructor@example.com",
-            FirstName = "John",
-            LastName = "Doe",
-            Role = ELearning.Domain.Entities.UserRole.Instructor,
-            IsActive = true
-        });
-
-        context.SaveChanges();
-    }
-}

@@ -88,3 +88,35 @@ main {
     .btn-primary:hover {
         background-color: #2980b9;
     }
+
+.btn-google {
+    width: 100%;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+    .btn-google:hover {
+        background-color: #f8f8f8;
+        border-color: #999;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-google:active {
+        background-color: #f0f0f0;
+    }
+
+.google-icon {
+    display: inline-block;
+    margin-right: 5px;
+}

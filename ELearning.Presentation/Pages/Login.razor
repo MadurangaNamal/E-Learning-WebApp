@@ -1,6 +1,4 @@
 @page "/login"
-@using Microsoft.AspNetCore.Components
-@inject NavigationManager NavigationManager
 
 <PageTitle>Login - e-Learning Platform</PageTitle>
 
@@ -9,15 +7,8 @@
         <h1>e-Learning Platform</h1>
         <p>Sign in to continue</p>
 
-        <button class="btn btn-google" @onclick="LoginWithGoogle">
+        <a class="btn btn-google" href="/auth/google">
             Sign in with Google
-        </button>
+        </a>
     </div>
 </div>
-
-@code {
-    private async Task LoginWithGoogle()
-    {
-        NavigationManager.NavigateTo("/login?provider=google", forceLoad: true);
-    }
-}

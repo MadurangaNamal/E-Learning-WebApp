@@ -49,12 +49,31 @@ builder.Services.AddAuthentication(options =>
     options.LoginPath = "/login";
     options.LogoutPath = "/logout";
     options.AccessDeniedPath = "/access-denied";
+    options.Cookie.Name = "ELearning.AuthCookie";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.ExpireTimeSpan = TimeSpan.FromDays(30);
+    options.SlidingExpiration = true;
 })
-.AddGoogle(options =>
-{
-    options.ClientId = builder.Configuration["GoogleOAuth:ClientId"] ?? "";
-    options.ClientSecret = builder.Configuration["GoogleOAuth:ClientSecret"] ?? "";
-});
+ .AddGoogle(options =>
+ {
+     options.ClientId = builder.Configuration["GoogleOAuth:ClientId"] ?? "";
+     options.ClientSecret = builder.Configuration["GoogleOAuth:ClientSecret"] ?? "";
+     options.CallbackPath = "/signin-google";
+     options.CorrelationCookie.SameSite = SameSiteMode.Lax;
+     options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+
+     options.Events.OnRedirectToAuthorizationEndpoint = context =>
+       {
+           var separator = context.RedirectUri.Contains('?') ? '&' : '?';
+           context.Response.Redirect(
+           $"{context.RedirectUri}{separator}prompt=select_account");
+
+           return Task.CompletedTask;
+       };
+     options.SaveTokens = true;
+ });
+
 
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
@@ -84,28 +103,26 @@ app.UseAuthorization();
 app.MapRazorComponents<ELearning.Presentation.App>()
     .AddInteractiveServerRenderMode();
 
-app.MapGet("/login", async (HttpContext context, string? provider) =>
+app.MapGet("/auth/google", async (HttpContext context) =>
 {
-    if (string.IsNullOrEmpty(provider))
-    {
-        // Just serve the login page (Blazor will handle it)
-        return;
-    }
+    await context.ChallengeAsync(
+        GoogleDefaults.AuthenticationScheme,
+        new AuthenticationProperties
+        {
+            RedirectUri = "/"
+        });
+});
 
-    if (provider.ToLower() == "google")
-    {
-        await context.ChallengeAsync(GoogleDefaults.AuthenticationScheme,
-            new Microsoft.AspNetCore.Authentication.AuthenticationProperties
-            {
-                RedirectUri = "/"
-            });
-    }
+app.MapPost("/logout", async (HttpContext context) =>
+{
+    await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+    context.Response.Redirect("/login");
 });
 
 app.MapGet("/logout", async (HttpContext context) =>
 {
     await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-    context.Response.Redirect("/");
+    context.Response.Redirect("/login");
 });
 
 await app.RunAsync();

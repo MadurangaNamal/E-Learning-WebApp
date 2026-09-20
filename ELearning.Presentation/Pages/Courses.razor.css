@@ -1,0 +1,17 @@
+/* CSS for Courses component */
+.courses-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .courses-header h1 {
+        color: #2c3e50;
+        margin: 0;
+    }

@@ -1,7 +1,9 @@
 @page "/courses"
+
 @using ELearning.Application.DTOs
 @using Microsoft.AspNetCore.Components.Authorization
 @using ELearning.Domain.Entities
+
 @attribute [Authorize]
 @inject IUnitOfWork UnitOfWork
 @inject NavigationManager NavigationManager
@@ -12,7 +14,7 @@
 <div class="courses-container">
     <div class="courses-header">
         <h1>Available Courses</h1>
-        <AuthorizeView Roles="Instructor,Admin">
+        <AuthorizeView>
             <Authorized>
                 <RadzenButton Text="Create New Course" Click="@CreateNewCourse" />
             </Authorized>
@@ -50,25 +52,6 @@
         </RadzenDataGrid>
     }
 </div>
-
-<style>
-    .courses-container {
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-
-    .courses-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 30px;
-    }
-
-    .courses-header h1 {
-        color: #2c3e50;
-        margin: 0;
-    }
-</style>
 
 @code {
     private List<CourseDto>? courses;
@@ -119,15 +102,15 @@
 
     private async Task EnrollCourse(int courseId)
     {
-            try
-            {
-                // TODO: Implement enrollment logic
-                NotificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = "Success", Detail = "Enrolled successfully!" });
-                await LoadCourses();
-            }
-            catch (Exception ex)
-            {
-                NotificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Error", Detail = ex.Message });
-            }
+        try
+        {
+            // TODO: Implement enrollment logic
+            NotificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Success, Summary = "Success", Detail = "Enrolled successfully!" });
+            await LoadCourses();
         }
+        catch (Exception ex)
+        {
+            NotificationService.Notify(new NotificationMessage { Severity = NotificationSeverity.Error, Summary = "Error", Detail = ex.Message });
+        }
+    }
 }

@@ -24,11 +24,11 @@ public class DataSeeder : IDataSeeder
             await SeedLessonsAsync();
             await SeedEnrollmentsAsync();
 
-            Console.WriteLine("✓ Database seeding completed successfully");
+            Console.WriteLine("Database seeding completed successfully");
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"✗ Error during database seeding: {ex.Message}");
+            Console.WriteLine($"Error during database seeding: {ex.Message}");
             throw;
         }
     }
@@ -127,7 +127,7 @@ public class DataSeeder : IDataSeeder
         await _dbContext.Users.AddRangeAsync(users);
         await _dbContext.SaveChangesAsync();
 
-        Console.WriteLine($"  ✓ Seeded {users.Count} users");
+        Console.WriteLine($"Seeded {users.Count} users");
     }
 
     private async Task SeedCoursesAsync()
@@ -144,7 +144,7 @@ public class DataSeeder : IDataSeeder
 
         if (!instructors.Any())
         {
-            Console.WriteLine("  ⚠ No instructors found. Skipping course seeding.");
+            Console.WriteLine("No instructors found. Skipping course seeding.");
             return;
         }
 
@@ -206,7 +206,7 @@ public class DataSeeder : IDataSeeder
         await _dbContext.Courses.AddRangeAsync(courses);
         await _dbContext.SaveChangesAsync();
 
-        Console.WriteLine($"  ✓ Seeded {courses.Count} courses");
+        Console.WriteLine($"Seeded {courses.Count} courses");
     }
 
     private async Task SeedLessonsAsync()
@@ -223,7 +223,7 @@ public class DataSeeder : IDataSeeder
 
         if (!courses.Any())
         {
-            Console.WriteLine("  ⚠ No courses found. Skipping lesson seeding.");
+            Console.WriteLine("No courses found. Skipping lesson seeding.");
             return;
         }
 
@@ -366,7 +366,7 @@ public class DataSeeder : IDataSeeder
         await _dbContext.Lessons.AddRangeAsync(lessons);
         await _dbContext.SaveChangesAsync();
 
-        Console.WriteLine($"  ✓ Seeded {lessons.Count} lessons");
+        Console.WriteLine($"Seeded {lessons.Count} lessons");
     }
 
     private async Task SeedEnrollmentsAsync()
@@ -387,7 +387,7 @@ public class DataSeeder : IDataSeeder
 
         if (!students.Any() || !publishedCourses.Any())
         {
-            Console.WriteLine("  ⚠ No students or courses found. Skipping enrollment seeding.");
+            Console.WriteLine("No students or courses found. Skipping enrollment seeding.");
             return;
         }
 
@@ -441,7 +441,7 @@ public class DataSeeder : IDataSeeder
         await _dbContext.Enrollments.AddRangeAsync(enrollments);
         await _dbContext.SaveChangesAsync();
 
-        Console.WriteLine($"  ✓ Seeded {enrollments.Count} enrollments");
+        Console.WriteLine($"Seeded {enrollments.Count} enrollments");
 
         // Seed lesson progress for first enrollment
         await SeedLessonProgressAsync();
@@ -504,7 +504,7 @@ public class DataSeeder : IDataSeeder
         {
             await _dbContext.LessonProgresses.AddRangeAsync(progressRecords);
             await _dbContext.SaveChangesAsync();
-            Console.WriteLine($"  ✓ Seeded {progressRecords.Count} lesson progress records");
+            Console.WriteLine($"Seeded {progressRecords.Count} lesson progress records");
         }
     }
 

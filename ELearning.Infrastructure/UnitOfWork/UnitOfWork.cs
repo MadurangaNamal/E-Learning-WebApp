@@ -13,6 +13,8 @@ public class UnitOfWork : IUnitOfWork
 {
     private readonly ELearningDbContext _context;
     private IDbContextTransaction? _transaction;
+
+    // private repositories for each entity type, initialized lazily
     private IRepository<User>? _users;
     private IRepository<Course>? _courses;
     private IRepository<Lesson>? _lessons;
@@ -24,6 +26,7 @@ public class UnitOfWork : IUnitOfWork
         _context = context;
     }
 
+    // Lazy loading of repositories to ensure they are only created when needed
     public IRepository<User> Users => _users ??= new Repository<User>(_context);
     public IRepository<Course> Courses => _courses ??= new Repository<Course>(_context);
     public IRepository<Lesson> Lessons => _lessons ??= new Repository<Lesson>(_context);
@@ -75,9 +78,8 @@ public class UnitOfWork : IUnitOfWork
     public async ValueTask DisposeAsync()
     {
         if (_transaction != null)
-        {
             await _transaction.DisposeAsync();
-        }
+
         await _context.DisposeAsync();
     }
 }

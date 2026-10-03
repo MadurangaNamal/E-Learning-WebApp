@@ -6,31 +6,7 @@
 <AuthorizeView>
     <Authorized>
         <div class="page">
-            <div class="sidebar">
-                <nav class="flex-column">
-                    <div class="nav-item px-3">
-                        <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
-                            <span class="bi bi-house-door-fill" aria-hidden="true"></span> Dashboard
-                        </NavLink>
-                    </div>
-                    <div class="nav-item px-3">
-                        <NavLink class="nav-link" href="courses">
-                            <span class="bi bi-book" aria-hidden="true"></span> Courses
-                        </NavLink>
-                    </div>
-                    <div class="nav-item px-3">
-                        <NavLink class="nav-link" href="my-enrollments">
-                            <span class="bi bi-bookmark" aria-hidden="true"></span> My Courses
-                        </NavLink>
-                    </div>
-                    <div class="nav-item px-3">
-                        <a href="/logout" class="nav-link">
-                            <span class="bi bi-box-arrow-right" aria-hidden="true"></span> Logout
-                        </a>
-                    </div>
-                </nav>
-            </div>
-
+            <SideNavBar/>
             <main>
                 @Body
             </main>

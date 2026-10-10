@@ -1,7 +1,9 @@
 using ELearning.Application.Interfaces;
 using ELearning.Application.Mappings;
+using ELearning.Application.Services;
 using ELearning.Infrastructure.Data;
 using ELearning.Infrastructure.Data.Seeding;
+using ELearning.Infrastructure.Services;
 using ELearning.Infrastructure.UnitOfWork;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -29,6 +31,7 @@ builder.Services.AddAutoMapper(cfg =>
 // Add application services
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IDataSeeder, DataSeeder>();
+builder.Services.AddScoped<ICourseService, CourseService>();
 
 // Add Radzen components
 builder.Services.AddRadzenComponents();

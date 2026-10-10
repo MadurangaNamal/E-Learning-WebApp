@@ -1,6 +1,5 @@
-using AutoMapper;
 using ELearning.Application.DTOs;
-using ELearning.Domain.Entities;
+using ELearning.Application.Services;
 using Microsoft.AspNetCore.Components;
 using Radzen;
 
@@ -9,8 +8,8 @@ namespace ELearning.Presentation.Pages;
 public partial class Courses
 {
     [Inject]
-    private IMapper Mapper { get; set; } = default!;
-    private List<CourseDto>? courses;
+    private ICourseService CourseService { get; set; } = default!;
+    private IReadOnlyList<CourseDto>? courses;
 
     protected override async Task OnInitializedAsync()
     {
@@ -21,11 +20,7 @@ public partial class Courses
     {
         try
         {
-            var courseEntities = await UnitOfWork.Courses.GetAllActiveAsync();
-            var published = courseEntities
-                .Where(c => c.Status == CourseStatus.Published)
-                .ToList();
-            courses = Mapper.Map<List<CourseDto>>(published);
+            courses = await CourseService.GetPublishedCoursesAsync();
         }
         catch (Exception ex)
         {

@@ -29,7 +29,13 @@
     }
     else
     {
-        <RadzenDataGrid Data="@courses" TItem="CourseDto" ColumnWidth="100px" AllowPaging="true" PageSize="10">
+        <RadzenDataGrid 
+            Data="@courses" 
+            TItem="CourseDto" 
+            ColumnWidth="100px" 
+            AllowPaging="true" 
+            PageSize="10">
+
             <Columns>
                 <RadzenDataGridColumn TItem="CourseDto" Property="Title" Title="Course Title" />
                 <RadzenDataGridColumn TItem="CourseDto" Property="InstructorName" Title="Instructor" />

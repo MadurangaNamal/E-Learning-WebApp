@@ -2,6 +2,9 @@
 
 namespace ELearning.Application.Services;
 
+/// <summary>
+/// Service interface for course-related operations
+/// </summary>
 public interface ICourseService
 {
     Task<IReadOnlyList<CourseDto>> GetPublishedCoursesAsync(CancellationToken ct = default);

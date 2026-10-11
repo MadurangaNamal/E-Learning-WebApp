@@ -1,0 +1,68 @@
+﻿using AutoMapper;
+using ELearning.Application.DTOs;
+using ELearning.Application.Interfaces;
+using ELearning.Application.Services;
+using ELearning.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace ELearning.Infrastructure.Services;
+
+/// <summary>
+/// Represents the service responsible for managing enrollments in the e-learning platform.
+/// </summary>
+public class EnrollmentService : GenericService<Enrollment, EnrollmentDto, int>, IEnrollmentService
+{
+    public EnrollmentService(IUnitOfWork uow, IMapper mapper)
+        : base(uow, mapper)
+    {
+    }
+
+    protected override IRepository<Enrollment, int> Repository => Uow.Enrollments;
+
+    public async Task<EnrollmentDto> EnrollAsync(int courseId, string studentEmail, CancellationToken ct = default)
+    {
+        var studentId = await Uow.Users.GetQueryable()
+            .AsNoTracking()
+            .Where(u => u.Email.ToLower().Equals(studentEmail.ToLower()) && u.IsActive)
+            .Select(u => (int?)u.Id)
+            .FirstOrDefaultAsync(ct)
+            ?? throw new InvalidOperationException("Your user account could not be found.");
+
+        var course = await Uow.Courses.GetQueryable()
+            .AsNoTracking()
+            .Where(c => c.Id == courseId)
+            .Select(c => new
+            {
+                c.Status,
+                c.MaxStudents,
+                ActiveCount = c.Enrollments.Count(e => e.Status == EnrollmentStatus.Active)
+            })
+            .FirstOrDefaultAsync(ct)
+            ?? throw new KeyNotFoundException("Course not found.");
+
+        if (course.Status != CourseStatus.Published)
+            throw new InvalidOperationException("This course is not open for enrollment.");
+
+        if (course.MaxStudents.HasValue && course.ActiveCount >= course.MaxStudents.Value)
+            throw new InvalidOperationException("This course is full.");
+
+        var alreadyEnrolled = await Query.AnyAsync(e =>
+            e.CourseId == courseId && e.StudentId == studentId && e.Status != EnrollmentStatus.Dropped, ct);
+
+        if (alreadyEnrolled)
+            throw new InvalidOperationException("You are already enrolled in this course.");
+
+        return await AddCoreAsync(new CreateEnrollmentDto { CourseId = courseId },
+            e => e.StudentId = studentId, ct);
+    }
+
+    public Task<EnrollmentDetailDto?> GetDetailAsync(int id, CancellationToken ct = default)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IReadOnlyList<EnrollmentDto>> GetForStudentAsync(string studentEmail, CancellationToken ct = default)
+    {
+        throw new NotImplementedException();
+    }
+}

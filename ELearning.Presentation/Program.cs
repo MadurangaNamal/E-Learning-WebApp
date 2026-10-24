@@ -133,4 +133,3 @@ app.MapGet("/logout", async (HttpContext context) =>
 });
 
 await app.RunAsync();
-

@@ -56,13 +56,17 @@ public class EnrollmentService : GenericService<Enrollment, EnrollmentDto, int>,
             e => e.StudentId = studentId, ct);
     }
 
-    public Task<EnrollmentDetailDto?> GetDetailAsync(int id, CancellationToken ct = default)
+    public async Task<EnrollmentDetailDto?> GetDetailAsync(int id, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        return await Mapper.ProjectTo<EnrollmentDetailDto>(Query.Where(e => e.Id == id))
+            .FirstOrDefaultAsync(ct);
     }
 
-    public Task<IReadOnlyList<EnrollmentDto>> GetForStudentAsync(string studentEmail, CancellationToken ct = default)
+    public async Task<IReadOnlyList<EnrollmentDto>> GetForStudentAsync(string studentEmail, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        return await Mapper.ProjectTo<EnrollmentDto>(
+            Query.Where(e => e.Student!.Email.ToLower().Equals(studentEmail.ToLower()))
+            .OrderByDescending(e => e.EnrolledAt))
+            .ToListAsync(ct);
     }
 }

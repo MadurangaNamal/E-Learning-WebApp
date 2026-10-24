@@ -53,7 +53,7 @@ public class CourseService : GenericService<Course, CourseDto, int>, ICourseServ
         return await base.UpdateAsync(id, dto, ct);
     }
 
-    public new async Task<CourseDetailDto?> GetByIdAsync(int id, CancellationToken ct = default)
+    public async Task<CourseDetailDto?> GetDetailAsync(int id, CancellationToken ct = default)
     {
         return await Mapper.ProjectTo<CourseDetailDto>(
             Query.Where(c => c.Id == id))

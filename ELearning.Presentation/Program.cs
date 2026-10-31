@@ -1,3 +1,4 @@
+using ELearning.Application.DTOs;
 using ELearning.Application.Interfaces;
 using ELearning.Application.Mappings;
 using ELearning.Application.Services;
@@ -10,6 +11,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
 using Radzen;
+using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -61,25 +63,51 @@ builder.Services.AddAuthentication(options =>
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.ExpireTimeSpan = TimeSpan.FromDays(30);
     options.SlidingExpiration = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    options.Cookie.Path = "/";
+    options.Cookie.MaxAge = TimeSpan.FromDays(30);
 })
- .AddGoogle(options =>
- {
-     options.ClientId = builder.Configuration["GoogleOAuth:ClientId"] ?? "";
-     options.ClientSecret = builder.Configuration["GoogleOAuth:ClientSecret"] ?? "";
-     options.CallbackPath = "/signin-google";
-     options.CorrelationCookie.SameSite = SameSiteMode.Lax;
-     options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+.AddGoogle(options =>
+{
+    options.ClientId = builder.Configuration["GoogleOAuth:ClientId"] ?? "";
+    options.ClientSecret = builder.Configuration["GoogleOAuth:ClientSecret"] ?? "";
+    options.CallbackPath = "/signin-google";
+    options.CorrelationCookie.SameSite = SameSiteMode.Lax;
+    options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 
-     options.Events.OnRedirectToAuthorizationEndpoint = context =>
-       {
-           var separator = context.RedirectUri.Contains('?') ? '&' : '?';
-           context.Response.Redirect(
-           $"{context.RedirectUri}{separator}prompt=select_account");
+    options.Events.OnRedirectToAuthorizationEndpoint = context =>
+    {
+        var separator = context.RedirectUri.Contains('?') ? '&' : '?';
+        context.Response.Redirect(
+        $"{context.RedirectUri}{separator}prompt=select_account");
 
-           return Task.CompletedTask;
-       };
-     options.SaveTokens = true;
- });
+        return Task.CompletedTask;
+    };
+
+    options.Events.OnCreatingTicket = async context =>
+    {
+        var principal = context.Principal;
+        var email = principal?.FindFirst(ClaimTypes.Email)?.Value;
+
+        if (string.IsNullOrEmpty(email))
+            return;
+
+        var userService = context.HttpContext.RequestServices
+            .GetRequiredService<IUserService>();
+
+        await userService.SignInWithGoogleAsync(new GoogleUserDto
+        {
+            Email = email,
+            FirstName = principal!.FindFirst(ClaimTypes.GivenName)?.Value ?? string.Empty,
+            LastName = principal.FindFirst(ClaimTypes.Surname)?.Value ?? string.Empty,
+            Picture = principal.FindFirst("picture")?.Value,
+            GoogleId = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? string.Empty
+        });
+    };
+
+    options.SaveTokens = true;
+});
 
 
 builder.Services.AddAuthorization();

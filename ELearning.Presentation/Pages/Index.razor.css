@@ -47,7 +47,7 @@
 }
 
 .card p {
-    color: #7f8c8d;
+    color: #495057; 
     margin-bottom: 20px;
 }
 
@@ -63,7 +63,7 @@
 
 .btn-primary {
     background-color: #3498db;
-    color: white;
+    color: #ebe567;
 }
 
     .btn-primary:hover {

@@ -1,10 +1,12 @@
 @page "/"
+@attribute [AllowAnonymous]
+@inject NavigationManager NavigationManager
 @using Microsoft.AspNetCore.Components.Authorization
 
 <PageTitle>Dashboard - e-Learning Platform</PageTitle>
 
 <div class="dashboard-container">
-    <h2 class="text text-secondary">Welcome to e-Learning Platform</h2>
+    <h2 class="fw-bold text-secondary">e-Learning</h2>
     <p class="text text-thin">Get started with your learning journey today!</p>
 
     <div class="cards-grid">

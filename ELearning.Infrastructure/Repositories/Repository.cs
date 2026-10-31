@@ -35,13 +35,16 @@ public class Repository<TEntity, TKey> : IRepository<TEntity, TKey>
 
     public virtual async Task<IEnumerable<TEntity>> GetAllActiveAsync(CancellationToken cancellationToken = default)
     {
-        return await _dbSet.Where(e => !e.IsDeleted).ToListAsync(cancellationToken);
+        return await _dbSet
+            .Where(e => !e.IsDeleted)
+            .ToListAsync(cancellationToken);
     }
 
     public virtual async Task<TEntity> AddAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
         entity.CreatedAt = DateTime.UtcNow;
         await _dbSet.AddAsync(entity, cancellationToken);
+
         return entity;
     }
 
@@ -49,16 +52,16 @@ public class Repository<TEntity, TKey> : IRepository<TEntity, TKey>
     {
         entity.UpdatedAt = DateTime.UtcNow;
         _dbSet.Update(entity);
+
         return await Task.FromResult(entity);
     }
 
     public virtual async Task DeleteAsync(TKey id, CancellationToken cancellationToken = default)
     {
         var entity = await GetByIdAsync(id, cancellationToken);
+
         if (entity != null)
-        {
             await DeleteAsync(entity, cancellationToken);
-        }
     }
 
     public virtual async Task DeleteAsync(TEntity entity, CancellationToken cancellationToken = default)
@@ -66,6 +69,7 @@ public class Repository<TEntity, TKey> : IRepository<TEntity, TKey>
         entity.IsDeleted = true;
         entity.UpdatedAt = DateTime.UtcNow;
         _dbSet.Update(entity);
+
         await Task.CompletedTask;
     }
 

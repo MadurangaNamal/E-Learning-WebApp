@@ -21,7 +21,7 @@ public abstract class GenericService<TEntity, TDto, TKey> : IGenericService<TEnt
     protected readonly IUnitOfWork Uow;
     protected readonly IMapper Mapper;
 
-    public GenericService(IUnitOfWork uow, IMapper mapper)
+    protected GenericService(IUnitOfWork uow, IMapper mapper)
     {
         Uow = uow;
         Mapper = mapper;
@@ -76,7 +76,6 @@ public abstract class GenericService<TEntity, TDto, TKey> : IGenericService<TEnt
     }
 
     // ---------- helpers for derived services ----------
-
     protected async Task<TDto> AddCoreAsync(object createDto, Action<TEntity>? configure, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(createDto);
@@ -96,10 +95,13 @@ public abstract class GenericService<TEntity, TDto, TKey> : IGenericService<TEnt
     // Builds e => e.Id == id as a real equality so EF can translate it for any TKey.
     private static Expression<Func<TEntity, bool>> ById(TKey id)
     {
+        // Create a parameter expression representing an entity of type TEntity
         var e = Expression.Parameter(typeof(TEntity), "e");
+
         var body = Expression.Equal(
             Expression.Property(e, nameof(IEntity<TKey>.Id)),
             Expression.Constant(id, typeof(TKey)));
+
         return Expression.Lambda<Func<TEntity, bool>>(body, e);
     }
 }

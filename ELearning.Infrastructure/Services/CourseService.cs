@@ -43,8 +43,9 @@ public class CourseService : GenericService<Course, CourseDto, int>, ICourseServ
 
     public async Task<IReadOnlyList<CourseDto>> GetPublishedCoursesAsync(CancellationToken ct = default)
     {
-        return await Mapper.ProjectTo<CourseDto>(
-            Query.Where(c => c.Status == CourseStatus.Published).OrderBy(c => c.Title))
+        return await Mapper.ProjectTo<CourseDto>(Query
+            .Where(c => c.Status == CourseStatus.Published)
+            .OrderBy(c => c.Title))
             .ToListAsync(ct);
     }
 
@@ -55,8 +56,8 @@ public class CourseService : GenericService<Course, CourseDto, int>, ICourseServ
 
     public async Task<CourseDetailDto?> GetDetailAsync(int id, CancellationToken ct = default)
     {
-        return await Mapper.ProjectTo<CourseDetailDto>(
-            Query.Where(c => c.Id == id))
+        return await Mapper.ProjectTo<CourseDetailDto>(Query
+            .Where(c => c.Id == id))
             .FirstOrDefaultAsync(ct);
     }
 }

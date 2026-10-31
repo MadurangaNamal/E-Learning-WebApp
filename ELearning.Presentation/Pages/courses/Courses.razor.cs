@@ -2,17 +2,31 @@ using ELearning.Application.DTOs;
 using ELearning.Application.Services;
 using Microsoft.AspNetCore.Components;
 using Radzen;
+using System.Security.Claims;
 
-namespace ELearning.Presentation.Pages;
+namespace ELearning.Presentation.Pages.courses;
 
 public partial class Courses
 {
     [Inject]
-    private ICourseService CourseService { get; set; } = default!;
+    private ICourseService courseService { get; set; } = default!;
+
+    [Inject]
+    private IEnrollmentService enrollmentService { get; set; } = default!;
     private IReadOnlyList<CourseDto>? courses;
+
+    private string currentUserEmail = default!;
 
     protected override async Task OnInitializedAsync()
     {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        currentUserEmail = user.FindFirst(ClaimTypes.Email)?.Value ?? string.Empty;
+
+        if (string.IsNullOrEmpty(currentUserEmail))
+            throw new InvalidOperationException("Could not determine your email address.");
+
         await LoadCourses();
     }
 
@@ -20,7 +34,7 @@ public partial class Courses
     {
         try
         {
-            courses = await CourseService.GetPublishedCoursesAsync();
+            courses = await courseService.GetPublishedCoursesAsync();
         }
         catch (Exception ex)
         {
@@ -47,7 +61,8 @@ public partial class Courses
     {
         try
         {
-            // TODO: Implement enrollment logic
+            await enrollmentService.EnrollAsync(courseId, currentUserEmail);
+
             NotificationService.Notify(new NotificationMessage
             {
                 Severity = NotificationSeverity.Success,

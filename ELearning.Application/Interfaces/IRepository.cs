@@ -7,7 +7,9 @@ namespace ELearning.Application.Interfaces;
 /// </summary>
 /// <typeparam name="TEntity">Entity type</typeparam>
 /// <typeparam name="TKey">Primary key type</typeparam>
-public interface IRepository<TEntity, TKey> where TEntity : class, IEntity<TKey> where TKey : struct
+public interface IRepository<TEntity, TKey>
+    where TEntity : class,
+    IEntity<TKey> where TKey : struct
 {
     Task<TEntity?> GetByIdAsync(TKey id, CancellationToken cancellationToken = default);
     Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken cancellationToken = default);
@@ -24,6 +26,8 @@ public interface IRepository<TEntity, TKey> where TEntity : class, IEntity<TKey>
 /// Generic repository interface with int key (default)
 /// </summary>
 /// <typeparam name="TEntity">Entity type</typeparam>
-public interface IRepository<TEntity> : IRepository<TEntity, int> where TEntity : class, IEntity<int>
+public interface IRepository<TEntity> : IRepository<TEntity, int>
+    where TEntity : class,
+    IEntity<int>
 {
 }

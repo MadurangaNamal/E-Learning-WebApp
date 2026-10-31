@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace ELearning.Infrastructure.Services;
 
 /// <summary>
-/// Represents the service responsible for managing enrollments in the e-learning platform.
+/// Represents the service responsible for managing course enrollments. 
 /// </summary>
 public class EnrollmentService : GenericService<Enrollment, EnrollmentDto, int>, IEnrollmentService
 {

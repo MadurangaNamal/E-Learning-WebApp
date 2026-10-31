@@ -7,7 +7,7 @@ using ELearning.Domain.Entities;
 namespace ELearning.Infrastructure.Services;
 
 /// <summary>
-/// Represents the service responsible for managing lesson progress in the e-learning platform.
+/// Represents the service responsible for managing lesson progress.
 /// </summary>
 public class LessonProgressService : GenericService<LessonProgress, LessonProgressDto, int>, ILessonProgressService
 {

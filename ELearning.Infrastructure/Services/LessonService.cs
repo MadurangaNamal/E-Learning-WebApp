@@ -7,7 +7,7 @@ using ELearning.Domain.Entities;
 namespace ELearning.Infrastructure.Services;
 
 /// <summary>
-/// Represents the service responsible for managing lessons in the e-learning platform.
+/// Represents the service responsible for managing lessons.
 /// </summary>
 public class LessonService : GenericService<Lesson, LessonDto, int>, ILessonService
 {

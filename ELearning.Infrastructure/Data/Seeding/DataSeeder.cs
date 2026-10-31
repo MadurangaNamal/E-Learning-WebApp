@@ -22,8 +22,6 @@ public class DataSeeder : IDataSeeder
             await SeedUsersAsync();
             await SeedCoursesAsync();
             await SeedLessonsAsync();
-            await SeedEnrollmentsAsync();
-
             Console.WriteLine("Database seeding completed successfully");
         }
         catch (Exception ex)
@@ -32,7 +30,6 @@ public class DataSeeder : IDataSeeder
             throw;
         }
     }
-
 
     private async Task SeedUsersAsync()
     {
@@ -367,145 +364,6 @@ public class DataSeeder : IDataSeeder
         await _dbContext.SaveChangesAsync();
 
         Console.WriteLine($"Seeded {lessons.Count} lessons");
-    }
-
-    private async Task SeedEnrollmentsAsync()
-    {
-        // Check if enrollments already exist
-        if (await _dbContext.Enrollments.AnyAsync())
-            return;
-
-        Console.WriteLine("Seeding enrollments...");
-
-        var students = await _dbContext.Users
-            .Where(u => u.Role == UserRole.Student)
-            .ToListAsync();
-
-        var publishedCourses = await _dbContext.Courses
-            .Where(c => c.Status == CourseStatus.Published)
-            .ToListAsync();
-
-        if (!students.Any() || !publishedCourses.Any())
-        {
-            Console.WriteLine("No students or courses found. Skipping enrollment seeding.");
-            return;
-        }
-
-        var enrollments = new List<Enrollment>();
-
-        // Enroll first 2 students in first course
-        for (int i = 0; i < Math.Min(2, students.Count); i++)
-        {
-            enrollments.Add(new Enrollment
-            {
-                StudentId = students[i].Id,
-                CourseId = publishedCourses[0].Id,
-                Status = EnrollmentStatus.Active,
-                EnrolledAt = DateTime.UtcNow.AddDays(-10),
-                CreatedAt = DateTime.UtcNow.AddDays(-10)
-            });
-        }
-
-        // Enroll students 2 and 3 in second course
-        if (publishedCourses.Count > 1)
-        {
-            for (int i = 1; i < Math.Min(3, students.Count); i++)
-            {
-                enrollments.Add(new Enrollment
-                {
-                    StudentId = students[i].Id,
-                    CourseId = publishedCourses[1].Id,
-                    Status = EnrollmentStatus.Active,
-                    EnrolledAt = DateTime.UtcNow.AddDays(-5),
-                    CreatedAt = DateTime.UtcNow.AddDays(-5)
-                });
-            }
-        }
-
-        // Enroll some students in third course
-        if (publishedCourses.Count > 2)
-        {
-            for (int i = 0; i < Math.Min(3, students.Count); i++)
-            {
-                enrollments.Add(new Enrollment
-                {
-                    StudentId = students[i].Id,
-                    CourseId = publishedCourses[2].Id,
-                    Status = EnrollmentStatus.Active,
-                    EnrolledAt = DateTime.UtcNow.AddDays(-3),
-                    CreatedAt = DateTime.UtcNow.AddDays(-3)
-                });
-            }
-        }
-
-        await _dbContext.Enrollments.AddRangeAsync(enrollments);
-        await _dbContext.SaveChangesAsync();
-
-        Console.WriteLine($"Seeded {enrollments.Count} enrollments");
-
-        // Seed lesson progress for first enrollment
-        await SeedLessonProgressAsync();
-    }
-
-    private async Task SeedLessonProgressAsync()
-    {
-        // Check if lesson progress already exists
-        if (await _dbContext.LessonProgresses.AnyAsync())
-            return;
-
-        Console.WriteLine("Seeding lesson progress...");
-
-        var enrollments = await _dbContext.Enrollments
-            .Include(e => e.Course)
-            .ThenInclude(c => c.Lessons)
-            .ToListAsync();
-
-        var progressRecords = new List<LessonProgress>();
-
-        // Add progress for first enrollment
-        if (enrollments.Any())
-        {
-            var firstEnrollment = enrollments.First();
-            if (firstEnrollment.Course?.Lessons.Any() == true)
-            {
-                var lessons = firstEnrollment.Course.Lessons.ToList();
-
-                // Mark first 2 lessons as completed
-                for (int i = 0; i < Math.Min(2, lessons.Count); i++)
-                {
-                    progressRecords.Add(new LessonProgress
-                    {
-                        EnrollmentId = firstEnrollment.Id,
-                        LessonId = lessons[i].Id,
-                        IsCompleted = true,
-                        CompletedAt = DateTime.UtcNow.AddDays(-(2 - i)),
-                        ViewCount = 3,
-                        CreatedAt = DateTime.UtcNow.AddDays(-(2 - i))
-                    });
-                }
-
-                // Mark 3rd lesson as in progress (viewed but not completed)
-                if (lessons.Count > 2)
-                {
-                    progressRecords.Add(new LessonProgress
-                    {
-                        EnrollmentId = firstEnrollment.Id,
-                        LessonId = lessons[2].Id,
-                        IsCompleted = false,
-                        CompletedAt = null,
-                        ViewCount = 1,
-                        CreatedAt = DateTime.UtcNow.AddDays(-1)
-                    });
-                }
-            }
-        }
-
-        if (progressRecords.Any())
-        {
-            await _dbContext.LessonProgresses.AddRangeAsync(progressRecords);
-            await _dbContext.SaveChangesAsync();
-            Console.WriteLine($"Seeded {progressRecords.Count} lesson progress records");
-        }
     }
 
 }

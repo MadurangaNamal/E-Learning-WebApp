@@ -1,0 +1,39 @@
+/* CSS for NewCourse component */
+.create-course-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.courses-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .courses-header h2 {
+        color: #2c3e50;
+        margin: 0;
+    }
+
+.form-row {
+    margin-bottom: 16px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.field-error {
+    color: #c62828;
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+}
+
+.validation-summary {
+    color: #c62828;
+}

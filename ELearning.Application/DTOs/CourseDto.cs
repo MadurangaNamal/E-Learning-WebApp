@@ -1,4 +1,5 @@
 using ELearning.Domain.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace ELearning.Application.DTOs;
 
@@ -25,11 +26,22 @@ public class CourseDto
 /// </summary>
 public class CreateCourseDto
 {
-    public required string Title { get; set; }
-    public required string Description { get; set; }
+    [Required]
+    [StringLength(200, MinimumLength = 4)]
+    public string Title { get; set; } = default!;
+
+    [Required]
+    [StringLength(3000)]
+    public string Description { get; set; } = default!;
+
+    [Url]
     public string? ImageUrl { get; set; }
+
+    [Range(0, 100000)]
     public decimal Price { get; set; } = 0;
-    public int? MaxStudents { get; set; }
+
+    [Range(1, 10000)]
+    public int? MaxStudents { get; set; } = 1;
 }
 
 /// <summary>

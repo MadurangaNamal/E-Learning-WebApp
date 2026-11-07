@@ -2,12 +2,15 @@
 .page {
     display: flex;
     height: 100vh;
+    background: var(--app-bg);
+    color: var(--app-text);
 }
 
 main {
     flex: 1;
     overflow-y: auto;
     padding: 20px;
+    background: var(--app-bg);
 }
 
 .login-container {

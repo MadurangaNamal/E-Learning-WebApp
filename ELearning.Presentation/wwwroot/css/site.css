@@ -3,6 +3,7 @@
     --app-bg: #f5f7fb;
     --app-text: #1f2937;
     --app-primary: #0d6efd;
+    --app-sidebar: #312c50;
 }
 
 html, body {
@@ -19,4 +20,9 @@ body {
 
 a {
     text-decoration: none;
+}
+
+.required-star {
+    color: #c62828;
+    margin-left: 2px;
 }

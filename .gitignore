@@ -74,3 +74,6 @@ secrets.json
 # Temp files
 *.tmp
 *.temp
+
+# Node modules
+node_modules/

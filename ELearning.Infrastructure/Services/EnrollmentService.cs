@@ -3,6 +3,7 @@ using ELearning.Application.DTOs;
 using ELearning.Application.Interfaces;
 using ELearning.Application.Services;
 using ELearning.Domain.Entities;
+using ELearning.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace ELearning.Infrastructure.Services;

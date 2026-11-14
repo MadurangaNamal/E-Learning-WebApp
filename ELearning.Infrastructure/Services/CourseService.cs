@@ -3,6 +3,7 @@ using ELearning.Application.DTOs;
 using ELearning.Application.Interfaces;
 using ELearning.Application.Services;
 using ELearning.Domain.Entities;
+using ELearning.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace ELearning.Infrastructure.Services;
@@ -23,7 +24,7 @@ public class CourseService : GenericService<Course, CourseDto, int>, ICourseServ
     {
         var instructor = await Uow.Users.GetQueryable()
             .AsNoTracking()
-            .Where(u => u.IsActive && u.Email.ToLower().Equals(instructorEmail.ToLower()))
+            .Where(u => u.IsActive && u.Email.Equals(instructorEmail))
             .Select(u => new
             {
                 u.Id,
@@ -59,5 +60,15 @@ public class CourseService : GenericService<Course, CourseDto, int>, ICourseServ
         return await Mapper.ProjectTo<CourseDetailDto>(Query
             .Where(c => c.Id == id))
             .FirstOrDefaultAsync(ct);
+    }
+
+    public async Task SetStatusAsync(int courseId, CourseStatus status, CancellationToken ct = default)
+    {
+        var course = await Repository.GetByIdAsync(courseId, ct)
+            ?? throw new KeyNotFoundException($"Course {courseId} not found.");
+
+        course.Status = status;
+        await Repository.UpdateAsync(course, ct);
+        await Uow.SaveChangesAsync(ct);
     }
 }

@@ -1,15 +1,24 @@
 ﻿using ELearning.Domain.Entities;
+using ELearning.Domain.Enums;
+using ELearning.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace ELearning.Infrastructure.Data.Seeding;
 
 public class DataSeeder : IDataSeeder
 {
-    private readonly ELearningDbContext _dbContext;
+    private const string AdminEmail = "adminuser@elearning.com";
+    private const string AdminUsername = "admin";
+    private const string InitialPassword = "Admin@elearning2026!"; // Initial password only.
 
-    public DataSeeder(ELearningDbContext dbContext)
+    private readonly ELearningDbContext _dbContext;
+    private readonly ILogger<DataSeeder> _logger;
+
+    public DataSeeder(ELearningDbContext dbContext, ILogger<DataSeeder> logger)
     {
         _dbContext = dbContext;
+        _logger = logger;
     }
 
     public async Task SeedAsync()
@@ -19,17 +28,55 @@ public class DataSeeder : IDataSeeder
             // Ensure database is created
             await _dbContext.Database.MigrateAsync();
 
+            await SeedAdminUserAsync();
             await SeedUsersAsync();
             await SeedCoursesAsync();
             await SeedLessonsAsync();
-            Console.WriteLine("Database seeding completed successfully");
+
+            _logger.LogInformation("Database seeding completed successfully");
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Error during database seeding: {ex.Message}");
+            _logger.LogError(ex, "Error during database seeding");
             throw;
         }
     }
+
+    private async Task SeedAdminUserAsync()
+    {
+        var admin = await _dbContext.Users
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(u => u.Email == AdminEmail);
+
+        _logger.LogInformation("Seeding admin user...");
+
+        if (admin is null)
+        {
+            _dbContext.Users.Add(new User
+            {
+                Email = AdminEmail,
+                FirstName = "System",
+                LastName = "Admin",
+                UserName = AdminUsername,
+                PasswordHash = PasswordHelper.Hash(InitialPassword),
+                Role = UserRole.Admin,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            });
+        }
+        else
+        {
+            admin.UserName ??= AdminUsername;
+            admin.PasswordHash ??= PasswordHelper.Hash(InitialPassword);
+            admin.Role = UserRole.Admin;
+            admin.IsActive = true;
+        }
+
+        await _dbContext.SaveChangesAsync();
+
+        _logger.LogInformation("Admin user seeded/updated successfully");
+    }
+
 
     private async Task SeedUsersAsync()
     {
@@ -37,7 +84,7 @@ public class DataSeeder : IDataSeeder
         if (await _dbContext.Users.AnyAsync())
             return;
 
-        Console.WriteLine("Seeding users...");
+        _logger.LogInformation("Seeding users...");
 
         var users = new List<User>
         {
@@ -124,7 +171,7 @@ public class DataSeeder : IDataSeeder
         await _dbContext.Users.AddRangeAsync(users);
         await _dbContext.SaveChangesAsync();
 
-        Console.WriteLine($"Seeded {users.Count} users");
+        _logger.LogInformation("Seeded {UserCount} users", users.Count);
     }
 
     private async Task SeedCoursesAsync()
@@ -133,7 +180,7 @@ public class DataSeeder : IDataSeeder
         if (await _dbContext.Courses.AnyAsync())
             return;
 
-        Console.WriteLine("Seeding courses...");
+        _logger.LogInformation("Seeding courses...");
 
         var instructors = await _dbContext.Users
             .Where(u => u.Role == UserRole.Instructor)
@@ -141,7 +188,7 @@ public class DataSeeder : IDataSeeder
 
         if (!instructors.Any())
         {
-            Console.WriteLine("No instructors found. Skipping course seeding.");
+            _logger.LogWarning("No instructors found. Skipping course seeding.");
             return;
         }
 
@@ -203,7 +250,7 @@ public class DataSeeder : IDataSeeder
         await _dbContext.Courses.AddRangeAsync(courses);
         await _dbContext.SaveChangesAsync();
 
-        Console.WriteLine($"Seeded {courses.Count} courses");
+        _logger.LogInformation("Seeded {CourseCount} courses", courses.Count);
     }
 
     private async Task SeedLessonsAsync()
@@ -212,7 +259,7 @@ public class DataSeeder : IDataSeeder
         if (await _dbContext.Lessons.AnyAsync())
             return;
 
-        Console.WriteLine("Seeding lessons...");
+        _logger.LogInformation("Seeding lessons...");
 
         var courses = await _dbContext.Courses
             .Where(c => c.Status == CourseStatus.Published)
@@ -220,7 +267,7 @@ public class DataSeeder : IDataSeeder
 
         if (!courses.Any())
         {
-            Console.WriteLine("No courses found. Skipping lesson seeding.");
+            _logger.LogWarning("No courses found. Skipping lesson seeding.");
             return;
         }
 
@@ -363,7 +410,6 @@ public class DataSeeder : IDataSeeder
         await _dbContext.Lessons.AddRangeAsync(lessons);
         await _dbContext.SaveChangesAsync();
 
-        Console.WriteLine($"Seeded {lessons.Count} lessons");
+        _logger.LogInformation("Seeded {LessonCount} lessons", lessons.Count);
     }
-
 }

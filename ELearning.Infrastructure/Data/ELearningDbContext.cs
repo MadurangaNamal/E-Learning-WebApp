@@ -8,7 +8,8 @@ namespace ELearning.Infrastructure.Data;
 /// </summary>
 public class ELearningDbContext : DbContext
 {
-    public ELearningDbContext(DbContextOptions<ELearningDbContext> options) : base(options)
+    public ELearningDbContext(DbContextOptions<ELearningDbContext> options)
+        : base(options)
     {
     }
 
@@ -31,6 +32,7 @@ public class ELearningDbContext : DbContext
             entity.Property(e => e.LastName).IsRequired().HasMaxLength(100);
             entity.Property(e => e.GoogleId).HasMaxLength(255);
             entity.HasIndex(e => e.Email).IsUnique();
+            entity.HasIndex(e => e.UserName).IsUnique().HasFilter("[UserName] IS NOT NULL");
             entity.HasIndex(e => e.GoogleId);
             entity.HasQueryFilter(e => !e.IsDeleted);
         });

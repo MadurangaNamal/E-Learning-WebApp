@@ -1,6 +1,7 @@
 using AutoMapper;
 using ELearning.Application.DTOs;
 using ELearning.Domain.Entities;
+using ELearning.Domain.Enums;
 
 namespace ELearning.Application.Mappings;
 

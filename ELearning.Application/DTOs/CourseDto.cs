@@ -1,4 +1,4 @@
-using ELearning.Domain.Entities;
+using ELearning.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace ELearning.Application.DTOs;

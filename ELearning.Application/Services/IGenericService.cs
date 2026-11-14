@@ -3,7 +3,7 @@ using ELearning.Domain.Common;
 namespace ELearning.Application.Services;
 
 /// <summary>
-/// Generic service interface for business logic
+/// Generic service interface for business logic operations on entities
 /// </summary>
 /// <typeparam name="TEntity">Entity type</typeparam>
 /// <typeparam name="TDto">DTO type</typeparam>

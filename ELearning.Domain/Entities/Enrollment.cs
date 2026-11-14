@@ -1,4 +1,5 @@
 using ELearning.Domain.Common;
+using ELearning.Domain.Enums;
 
 namespace ELearning.Domain.Entities;
 
@@ -18,11 +19,4 @@ public class Enrollment : BaseEntity
     public virtual User? Student { get; set; }
     public virtual Course? Course { get; set; }
     public virtual ICollection<LessonProgress> LessonProgress { get; set; } = new List<LessonProgress>();
-}
-
-public enum EnrollmentStatus
-{
-    Active = 0,
-    Completed = 1,
-    Dropped = 2
 }

@@ -7,26 +7,49 @@
     <nav class="flex-column">
         <div class="nav-item">
             <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill" aria-hidden="true"></span> 
+                <span class="bi bi-house-door-fill" aria-hidden="true"></span>
                 <span class="nav-text">Dashboard</span>
             </NavLink>
         </div>
         <div class="nav-item">
             <NavLink class="nav-link" href="courses">
-                <span class="bi bi-book" aria-hidden="true"></span> 
+                <span class="bi bi-book" aria-hidden="true"></span>
                 <span class="nav-text">Courses</span>
             </NavLink>
         </div>
         <div class="nav-item">
             <NavLink class="nav-link" href="my-enrollments">
-                <span class="bi bi-bookmark" aria-hidden="true"></span> 
+                <span class="bi bi-bookmark" aria-hidden="true"></span>
                 <span class="nav-text">My Courses</span>
-
             </NavLink>
         </div>
+
+        <AuthorizeView Roles="Admin">
+            <Authorized>
+                <div class="nav-item">
+                    <NavLink class="nav-link" href="/admin/users">
+                        <span class="bi bi-people" aria-hidden="true"></span>
+                        <span class="nav-text">Users</span>
+                    </NavLink>
+                </div>
+                <div class="nav-item">
+                    <NavLink class="nav-link" href="/admin/courses">
+                        <span class="bi bi-journal-plus" aria-hidden="true"></span>
+                        <span class="nav-text">Manage courses</span>
+                    </NavLink>
+                </div>
+                <div class="nav-item">
+                    <NavLink class="nav-link" href="/admin/change-password">
+                        <span class="bi bi-person-lock" aria-hidden="true"></span>
+                        <span class="nav-text">Change password</span>
+                    </NavLink>
+                </div>
+            </Authorized>
+        </AuthorizeView>
+
         <div class="nav-item">
             <a href="/logout" class="nav-link">
-                <span class="bi bi-box-arrow-right" aria-hidden="true"></span> 
+                <span class="bi bi-box-arrow-right" aria-hidden="true"></span>
                 <span class="nav-text">Logout</span>
             </a>
         </div>

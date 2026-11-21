@@ -21,10 +21,6 @@
 		<ProjectReference Include="..\ELearning.Infrastructure\ELearning.Infrastructure.csproj" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <Folder Include="Pages\Admin\" />
-	</ItemGroup>
-
 	<Target Name="BuildTailwindCss" BeforeTargets="Build" Condition="Exists('package.json')">
 		<Exec Command="npm run build:css" />
 	</Target>

@@ -62,7 +62,7 @@
 }
 
 .btn-primary {
-    background-color: #3498db;
+    background-color: var(--app-primary);
     color: #ebe567;
 }
 

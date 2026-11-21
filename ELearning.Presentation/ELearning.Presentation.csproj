@@ -7,7 +7,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="AutoMapper" Version="16.2.0" />
+		<PackageReference Include="AutoMapper" Version="17.0.0" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -19,6 +19,10 @@
 	<ItemGroup>
 		<ProjectReference Include="..\ELearning.Application\ELearning.Application.csproj" />
 		<ProjectReference Include="..\ELearning.Infrastructure\ELearning.Infrastructure.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Pages\Admin\" />
 	</ItemGroup>
 
 	<Target Name="BuildTailwindCss" BeforeTargets="Build" Condition="Exists('package.json')">

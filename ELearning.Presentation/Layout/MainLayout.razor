@@ -1,5 +1,4 @@
 @inherits LayoutComponentBase
-@using Microsoft.AspNetCore.Components.Authorization
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject NavigationManager NavigationManager
 
@@ -15,7 +14,7 @@
     <NotAuthorized>
         <div class="login-container">
             <div class="login-box">
-                <h2 class="fw-bold text-secondary">e-Learning Platform</h2>
+                <h2 class="fw-bold text-secondary">e-Learning</h2>
                 <p class="fw-bold">Sign in to your account to continue</p>
 
                 <a href="/auth/google" class="btn btn-google">

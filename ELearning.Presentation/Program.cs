@@ -6,7 +6,8 @@ using ELearning.Infrastructure.Data;
 using ELearning.Infrastructure.Data.Seeding;
 using ELearning.Infrastructure.Services;
 using ELearning.Infrastructure.UnitOfWork;
-using Microsoft.AspNetCore.Authentication;
+using ELearning.Presentation;
+using ELearning.Presentation.Endpoints;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
@@ -96,7 +97,7 @@ builder.Services.AddAuthentication(options =>
         var userService = context.HttpContext.RequestServices
             .GetRequiredService<IUserService>();
 
-        await userService.SignInWithGoogleAsync(new GoogleUserDto
+        var user = await userService.SignInWithGoogleAsync(new GoogleUserDto
         {
             Email = email,
             FirstName = principal!.FindFirst(ClaimTypes.GivenName)?.Value ?? string.Empty,
@@ -104,11 +105,14 @@ builder.Services.AddAuthentication(options =>
             Picture = principal.FindFirst("picture")?.Value,
             GoogleId = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? string.Empty
         });
+
+        // Add the user's role as a claim to the principal
+        principal.Identities.FirstOrDefault()?
+            .AddClaim(new Claim(ClaimTypes.Role, user.Role.ToString()));
     };
 
     options.SaveTokens = true;
 });
-
 
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
@@ -135,29 +139,10 @@ app.UseAntiforgery();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapRazorComponents<ELearning.Presentation.App>()
+app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-app.MapGet("/auth/google", async (HttpContext context) =>
-{
-    await context.ChallengeAsync(
-        GoogleDefaults.AuthenticationScheme,
-        new AuthenticationProperties
-        {
-            RedirectUri = "/"
-        });
-});
-
-app.MapPost("/logout", async (HttpContext context) =>
-{
-    await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-    context.Response.Redirect("/login");
-});
-
-app.MapGet("/logout", async (HttpContext context) =>
-{
-    await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-    context.Response.Redirect("/login");
-});
+app.MapAuthEndpoints();
+app.MapAdminEndpoints();
 
 await app.RunAsync();

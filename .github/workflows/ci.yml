@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_VERSION: "10.0.x"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  NODE_VERSION: "22"
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ELearning.Presentation/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: ELearning.Presentation
+        run: npm ci
+
+      - name: Build Tailwind CSS
+        working-directory: ELearning.Presentation
+        run: npm run build:css
+
+      - name: Restore .NET dependencies
+        run: dotnet restore ELearning.sln
+
+      - name: Build solution
+        run: dotnet build ELearning.sln --configuration Release --no-restore
+
+      - name: Publish web application
+        run: dotnet publish ELearning.Presentation/ELearning.Presentation.csproj --configuration Release --no-build --no-restore --output ./publish
+
+      - name: Upload web application
+        uses: actions/upload-artifact@v4
+        with:
+          name: elearning-webapp
+          path: ./publish
+          if-no-files-found: error

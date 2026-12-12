@@ -1,8 +1,35 @@
 ﻿@page "/admin/users"
+@using ELearning.Domain.Enums
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject NotificationService NotificationService
+@inject IUserService UserService
 @attribute [Authorize(Roles = "Admin")]
 
-<h3>Users</h3>
-
-@code {
-
-}
+<div class="container">
+    <div class="users-header">
+        <h2 class="fw-bold text-secondary">Users</h2>
+    </div>
+    @if (users == null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else
+    {
+        <RadzenDataGrid Data="@users" TItem="UserDto" AllowPaging="true" PageSize="7" AllowSorting="true">
+            <Columns>
+                <RadzenDataGridColumn TItem="UserDto" Property="Email" Title="Email" />
+                <RadzenDataGridColumn TItem="UserDto" Property="FirstName" Title="First name" />
+                <RadzenDataGridColumn TItem="UserDto" Property="LastName" Title="Last name" />
+                <RadzenDataGridColumn TItem="UserDto" Title="Role" Width="200px" Sortable="false" Filterable="false">
+                    <Template Context="user">
+                        <RadzenDropDown TValue="UserRole" Data="@roles" Value="user.Role"
+                                        Disabled="@(user.Email == currentEmail)"
+                                        Change="@(async args => await ChangeRole(user, (UserRole)args))"
+                                        Style="width: 100%;" />
+                    </Template>
+                </RadzenDataGridColumn>
+            </Columns>
+        </RadzenDataGrid>
+    }
+</div>

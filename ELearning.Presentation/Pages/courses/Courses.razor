@@ -12,7 +12,7 @@
         <h2 class="fw-bold text-secondary">Courses</h2>
         <AuthorizeView>
             <Authorized>
-                <RadzenButton Text="Create New Course" Click="@CreateNewCourse" />
+                <RadzenButton Text="New Course" Click="@CreateNewCourse" style="background-color: #312c50;" />
             </Authorized>
         </AuthorizeView>
     </div>
@@ -31,10 +31,10 @@
                         TItem="CourseDto"
                         ColumnWidth="100px"
                         AllowPaging="true"
-                        PageSize="10">
-
+                        PageSize="10"
+                        AllowSorting="true">
             <Columns>
-                <RadzenDataGridColumn TItem="CourseDto" Property="Title" Title="Course Title" Width="150px"/>
+                <RadzenDataGridColumn TItem="CourseDto" Property="Title" Title="Course Title" Width="150px" />
                 <RadzenDataGridColumn TItem="CourseDto" Property="InstructorName" Title="Instructor" />
                 <RadzenDataGridColumn TItem="CourseDto" Property="Price" Title="Price" Filterable="false">
                     <Template Context="data">

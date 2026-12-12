@@ -33,7 +33,7 @@
     <!-- Blazor WebAssembly CSS -->
     <link href="@Assets["ELearning.Presentation.styles.css"]" rel="stylesheet" />
 
-    <!-- Custom CSS -->
+    <!-- Custom Global CSS -->
     <link rel="stylesheet" href="css/site.css" />
 
     <HeadOutlet @rendermode="InteractiveServer" />
@@ -43,9 +43,7 @@
     <CascadingAuthenticationState>
         <Routes @rendermode="InteractiveServer" />
     </CascadingAuthenticationState>
-
     <RadzenComponents @rendermode="InteractiveServer" />
-
     <script src="_framework/blazor.web.js"></script>
     <script src="Radzen.Blazor.js"></script>
     <script src="site.js"></script>

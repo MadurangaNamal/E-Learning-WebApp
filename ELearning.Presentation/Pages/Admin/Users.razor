@@ -1,14 +1,14 @@
 ﻿@page "/admin/users"
 @using ELearning.Domain.Enums
 
+@attribute [Authorize(Roles = "Admin")]
 @inject AuthenticationStateProvider AuthStateProvider
 @inject NotificationService NotificationService
 @inject IUserService UserService
-@attribute [Authorize(Roles = "Admin")]
 
 <div class="container">
-    <div class="users-header">
-        <h2 class="fw-bold text-secondary">Users</h2>
+    <div class="header">
+        <h2 class="text-secondary">Users</h2>
     </div>
     @if (users == null)
     {

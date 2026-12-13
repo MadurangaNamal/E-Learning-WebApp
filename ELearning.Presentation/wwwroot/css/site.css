@@ -18,6 +18,24 @@ body {
     background: var(--app-bg);
 }
 
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+    .header h2 {
+        color: #2c3e50;
+        margin: 0;
+        font-weight: bold;
+    }
+
 a {
     text-decoration: none;
 }

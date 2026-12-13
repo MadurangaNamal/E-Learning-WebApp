@@ -1,4 +1,6 @@
 using ELearning.Application.DTOs;
+using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.JSInterop;
 using Radzen;
 using System.Security.Claims;
 
@@ -9,6 +11,12 @@ public partial class NewCourse
     private CreateCourseDto model = new();
     private bool isSaving;
     private string instructorEmail = string.Empty;
+
+    private static readonly string[] FieldOrder =
+    {
+        nameof(CreateCourseDto.Title),
+        nameof(CreateCourseDto.Description)
+    };
 
     protected override async Task OnInitializedAsync()
     {
@@ -49,6 +57,20 @@ public partial class NewCourse
         {
             isSaving = false;
             StateHasChanged();
+        }
+    }
+
+    private async Task HandleInvalid(EditContext context)
+    {
+        foreach (var field in FieldOrder)
+        {
+            var identifier = new FieldIdentifier(model, field);
+
+            if (context.GetValidationMessages(identifier).Any())
+            {
+                await JS.InvokeVoidAsync("formFocus.focusSelector", $"#field-{field} input");
+                return;
+            }
         }
     }
 

@@ -1,23 +1,22 @@
 ﻿@page "/courses/create-course"
 
+@attribute [Authorize]
 @inject AuthenticationStateProvider AuthStateProvider
 @inject NavigationManager NavigationManager
 @inject NotificationService NotificationService
 @inject ICourseService CourseService
+@inject IJSRuntime JS
 
-@attribute [Authorize]
 <PageTitle>Create Course - e-Learning Platform</PageTitle>
 
+<div class="courses-header">
+    <h2 class="fw-bold text-secondary">Create course</h2>
+</div>
 <div class="create-course-container">
-    <div class="courses-header">
-        <h2 class="fw-bold text-secondary">Create course</h2>
-    </div>
-
-    <EditForm Model="@model" OnValidSubmit="@OnValidSubmit" FormName="create-course">
+    <EditForm Model="@model" OnValidSubmit="@OnValidSubmit" OnInvalidSubmit="@HandleInvalid" FormName="create-course">
         <DataAnnotationsValidator />
-        <ValidationSummary class="validation-summary" />
 
-        <div class="form-row">
+        <div class="form-row" id="field-Title">
             <RadzenLabel Component="Title" Style="font-size:medium; font-weight:bold;">
                 Title <span class="required-star">*</span>
             </RadzenLabel>
@@ -25,7 +24,7 @@
             <ValidationMessage For="@(() => model.Title)" class="field-error" />
         </div>
 
-        <div class="form-row">
+        <div class="form-row" id="field-Description">
             <RadzenLabel Component="Description" Style="font-size:medium; font-weight:bold;">
                 Description <span class="required-star">*</span>
             </RadzenLabel>

@@ -63,6 +63,16 @@ public class EnrollmentService : GenericService<Enrollment, EnrollmentDto, int>,
             .FirstOrDefaultAsync(ct);
     }
 
+    public async Task<IReadOnlySet<int>> GetEnrolledCourseIdsAsync(string studentEmail, CancellationToken ct = default)
+    {
+        var ids = await Query
+            .Where(e => e.Student!.Email == studentEmail && e.Status != EnrollmentStatus.Dropped)
+            .Select(e => e.CourseId)
+            .ToListAsync(ct);
+
+        return ids.ToHashSet();
+    }
+
     public async Task<IReadOnlyList<EnrollmentDto>> GetForStudentAsync(string studentEmail, CancellationToken ct = default)
     {
         return await Mapper.ProjectTo<EnrollmentDto>(

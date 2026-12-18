@@ -1,4 +1,5 @@
 using ELearning.Application.DTOs;
+using ELearning.Application.Models;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 using Radzen;
@@ -22,6 +23,11 @@ public partial class NewCourse
     {
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         instructorEmail = authState.User.FindFirst(ClaimTypes.Email)?.Value ?? string.Empty;
+    }
+
+    private void OnCoverUploaded(StoredFileInfo file)
+    {
+        model.ImageUrl = file.Url;
     }
 
     public async Task OnValidSubmit()

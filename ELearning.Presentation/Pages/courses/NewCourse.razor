@@ -17,37 +17,47 @@
         <DataAnnotationsValidator />
 
         <div class="form-row" id="field-Title">
-            <RadzenLabel Component="Title" Style="font-size:medium; font-weight:bold;">
+            <RadzenLabel Component="Title" class="form-field-label">
                 Title <span class="required-star">*</span>
             </RadzenLabel>
             <RadzenTextBox Name="Title" @bind-Value="model.Title" Style="width: 100%;" />
-            <ValidationMessage For="@(() => model.Title)" class="field-error" />
+            <ValidationMessage For="@(() => model.Title)" class="field-error text-danger" />
         </div>
 
         <div class="form-row" id="field-Description">
-            <RadzenLabel Component="Description" Style="font-size:medium; font-weight:bold;">
+            <RadzenLabel Component="Description" class="form-field-label">
                 Description <span class="required-star">*</span>
             </RadzenLabel>
             <RadzenTextArea Name="Description" @bind-Value="model.Description" Style="width: 100%;" />
-            <ValidationMessage For="@(() => model.Description)" class="field-error" />
+            <ValidationMessage For="@(() => model.Description)" class="field-error text-danger" />
         </div>
 
         <div class="form-row">
-            <RadzenLabel Text="Image link" Component="ImageUrl" Style="font-size:medium; font-weight:bold;" />
-            <RadzenTextBox Name="ImageUrl" @bind-Value="model.ImageUrl" Style="width: 100%;" />
-            <ValidationMessage For="@(() => model.ImageUrl)" class="field-error" />
+            <RadzenLabel Text="Cover image" Component="ImageUrl" class="form-field-label mb-1" />
+            <FileUploader ButtonText="Upload image"
+                          EmptyText=""
+                          Folder="courses/covers"
+                          Multiple="false"
+                          AllowedExtensions="@(new[] { ".png", ".jpg", ".jpeg", ".webp" })"
+                          MaxFileSizeMb="5"
+                          OnUploaded="OnCoverUploaded" />
+
+            <RadzenTextBox Name="ImageUrl" @bind-Value="model.ImageUrl" Style="width: 100%; margin-top: 14px;" />
+            <ValidationMessage For="@(() => model.ImageUrl)" class="field-error text-danger" />
         </div>
 
         <div class="form-row">
-            <RadzenLabel Text="Price" Component="Price" Style="font-size:medium; font-weight:bold;" />
-            <RadzenNumeric Name="Price" TValue="decimal" @bind-Value="model.Price" Min="0" Step="0.01m" ShowUpDown="false" Style="width: 100%;" />
-            <ValidationMessage For="@(() => model.Price)" class="field-error" />
+            <RadzenLabel Text="Price" Component="Price" class="form-field-label" />
+            <RadzenNumeric Name="Price" TValue="decimal" @bind-Value="model.Price" Min="0" Step="0.01m"
+                           ShowUpDown="false" Style="width: 100%;" />
+            <ValidationMessage For="@(() => model.Price)" class="field-error text-danger" />
         </div>
 
         <div class="form-row">
-            <RadzenLabel Text="Max Students" Component="MaxStudents" Style="font-size:medium; font-weight:bold;" />
-            <RadzenNumeric Name="MaxStudents" TValue="int?" @bind-Value="model.MaxStudents" Min="1" ShowUpDown="false" Style="width: 100%;" />
-            <ValidationMessage For="@(() => model.MaxStudents)" class="field-error" />
+            <RadzenLabel Text="Max Students" Component="MaxStudents" class="form-field-label" />
+            <RadzenNumeric Name="MaxStudents" TValue="int?" @bind-Value="model.MaxStudents" Min="1"
+                           ShowUpDown="true" Style="width: 100%;" />
+            <ValidationMessage For="@(() => model.MaxStudents)" class="field-error text-danger" />
         </div>
 
         <div class="form-actions">
@@ -55,5 +65,5 @@
             <RadzenButton Text="Create Course" ButtonType="ButtonType.Submit"
                           ButtonStyle="ButtonStyle.Secondary" IsBusy="@isSaving" BusyText="Saving..." />
         </div>
-        </EditForm>
+    </EditForm>
 </div>

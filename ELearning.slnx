@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="ELearning.Application/ELearning.Application.csproj" />
+  <Project Path="ELearning.Domain/ELearning.Domain.csproj" />
+  <Project Path="ELearning.Infrastructure/ELearning.Infrastructure.csproj" />
+  <Project Path="ELearning.Presentation/ELearning.Presentation.csproj" />
+</Solution>

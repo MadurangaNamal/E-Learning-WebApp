@@ -16,12 +16,13 @@ using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.AddUserSecrets<Program>();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-builder.Services.AddDbContext<ELearningDbContext>(options =>
-    options.UseSqlServer(connectionString));
+var connectionString = builder.Configuration["DefaultDBConnection"]
+     ?? throw new InvalidOperationException("Database connection string is not configured.");
+builder.Services.AddDbContext<ELearningDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddAutoMapper(cfg =>
 {
@@ -36,6 +37,8 @@ builder.Services.AddScoped<ILessonService, LessonService>();
 builder.Services.AddScoped<ILessonProgressService, LessonProgressService>();
 builder.Services.AddScoped<IEnrollmentService, EnrollmentService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IFileStorageService>(
+    _ => new FileStorageService(Path.Combine(builder.Environment.WebRootPath, "uploads")));
 
 // Add Radzen components
 builder.Services.AddRazorComponents()

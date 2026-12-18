@@ -4,6 +4,8 @@
 @inject NavigationManager NavigationManager
 @inject NotificationService NotificationService
 @inject AuthenticationStateProvider AuthStateProvider
+@inject ICourseService CourseService
+@inject IEnrollmentService EnrollmentService
 
 <PageTitle>Courses - e-Learning Platform</PageTitle>
 
@@ -43,10 +45,30 @@
                 </RadzenDataGridColumn>
                 <RadzenDataGridColumn TItem="CourseDto" Property="Status" Title="Status" />
                 <RadzenDataGridColumn TItem="CourseDto" Property="EnrollmentCount" Title="Students" />
-                <RadzenDataGridColumn TItem="CourseDto" Sortable="false" Filterable="false" Title="Actions">
+
+                <RadzenDataGridColumn TItem="CourseDto" Sortable="false" Filterable="false" Width="120px" 
+                    HeaderCssClass="rz-text-align-center">
+                    <HeaderTemplate>
+                        Actions
+                    </HeaderTemplate>
                     <Template Context="data">
-                        <RadzenButton Text="View" Size="ButtonSize.Small" Click="@((args) => ViewCourse(data.Id))" />
-                        <RadzenButton Text="Enroll" Size="ButtonSize.Small" Click="@((args) => EnrollCourse(data.Id))" />
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <RadzenButton Text="View" Size="ButtonSize.Small"
+                                          Click="@((args) => ViewCourse(data.Id))" />
+
+                            @if (enrolledIds.Contains(data.Id))
+                            {
+                                <RadzenButton Text="Enrolled" Size="ButtonSize.Small"
+                                              ButtonStyle="ButtonStyle.Success"
+                                              Icon="check" Disabled="true" />
+                            }
+                            else
+                            {
+                                <RadzenButton Text="Enroll" Size="ButtonSize.Small"
+                                              ButtonStyle="ButtonStyle.Success"
+                                              Click="@((args) => EnrollCourse(data.Id))" />
+                            }
+                        </div>
                     </Template>
                 </RadzenDataGridColumn>
             </Columns>

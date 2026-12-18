@@ -1,9 +1,11 @@
-﻿/* Global styles for the e-Learning app */
+﻿/* Global styles for app */
 :root {
     --app-bg: #f5f7fb;
     --app-text: #1f2937;
     --app-primary: #0c2a57;
     --app-sidebar: #312c50;
+    --app-font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bs-body-font-family: var(--app-font);
 }
 
 html, body {
@@ -11,7 +13,7 @@ html, body {
     min-height: 100%;
     background: var(--app-bg);
     color: var(--app-text);
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--app-font);
 }
 
 body {
@@ -22,6 +24,34 @@ body {
     max-width: 1200px;
     margin: 0 auto;
 }
+
+.rz-data-grid,
+.rz-data-grid-header,
+.rz-data-grid-table,
+.rz-data-grid td,
+.rz-data-grid th,
+.rz-button,
+.rz-textbox,
+.rz-textarea,
+.rz-numeric,
+.rz-dropdown,
+.rz-password,
+.rz-label,
+.rz-chip,
+.rz-notification-item {
+    font-family: var(--app-font);
+}
+
+    .rz-data-grid th {
+        font-weight: 600;
+        font-size: 14px;
+        color: #374151;
+    }
+
+    .rz-data-grid td {
+        font-size: 14px;
+        color: var(--app-text);
+    }
 
 .header {
     display: flex;
@@ -43,4 +73,28 @@ a {
 .required-star {
     color: #c62828;
     margin-left: 2px;
+}
+
+.form-row {
+    margin-bottom: 16px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.form-field-label {
+    font-size: medium;
+    font-weight: bold;
+    color: #808080
+}
+
+.field-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #c62828 !important;
 }

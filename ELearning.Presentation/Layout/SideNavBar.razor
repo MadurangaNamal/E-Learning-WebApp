@@ -1,5 +1,9 @@
 ﻿<div class="sidebar @(_isCollaped ? "collapsed" : "")">
     <div class="sidebar-header">
+        <a class="app-brand" href="/" aria-label="e-Learning dashboard">
+            <span class="bi bi-mortarboard-fill" aria-hidden="true"></span>
+            <span class="brand-text">e-Learning</span>
+        </a>
         <button class="collapse-toggle" @onclick="ToggleSidebar" title="@(_isCollaped ? "Expand sidebar" : "Collapse sidebar")">
             <span class="bi @(_isCollaped ? "bi-chevron-right" : "bi-chevron-left")" aria-hidden="true"></span>
         </button>
@@ -18,7 +22,7 @@
             </NavLink>
         </div>
         <div class="nav-item">
-            <NavLink class="nav-link" href="my-enrollments">
+            <NavLink class="nav-link" href="enrollments">
                 <span class="bi bi-bookmark" aria-hidden="true"></span>
                 <span class="nav-text">My Courses</span>
             </NavLink>

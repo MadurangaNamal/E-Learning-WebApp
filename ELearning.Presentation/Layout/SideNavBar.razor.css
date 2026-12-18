@@ -42,13 +42,39 @@
 
 .sidebar-header {
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
     padding: 10px;
     border-bottom: 1px solid #34495e;
 }
 
 .sidebar.collapsed .sidebar-header {
     justify-content: center;
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: #ecf0f1;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .app-brand .bi {
+        color: #f1c40f;
+        font-size: 1.5rem;
+    }
+
+.sidebar.collapsed .brand-text {
+    display: none;
+}
+
+.sidebar.collapsed .app-brand {
+    gap: 0;
 }
 
 .collapse-toggle {

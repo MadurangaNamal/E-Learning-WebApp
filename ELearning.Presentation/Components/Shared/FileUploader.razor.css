@@ -1,0 +1,39 @@
+.file-upload-status {
+    margin-top: 8px;
+    color: #555;
+    font-size: 14px;
+}
+
+.file-upload ::deep input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.file-upload {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-upload-button {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 5px;
+    background: #6c757d;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .file-upload-button:hover {
+        background: #5a6268;
+    }
+
+.file-upload-name {
+    color: #555;
+    font-size: 14px;
+}

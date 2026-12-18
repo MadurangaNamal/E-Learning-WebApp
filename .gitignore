@@ -77,3 +77,6 @@ secrets.json
 
 # Node modules
 node_modules/
+
+# Uploaded files
+/ELearning.Presentation/wwwroot/uploads/

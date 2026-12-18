@@ -1,0 +1,27 @@
+﻿@using ELearning.Application.Services
+@using Microsoft.AspNetCore.Components.Forms
+@using Radzen
+
+@inject IFileStorageService FileStorage
+@inject NotificationService NotificationService
+
+<div class="file-upload">
+    <label class="file-upload-button" for="@inputId">
+        @ButtonText
+    </label>
+
+    <span class="file-upload-name">@statusText</span>
+
+    <InputFile id="@inputId"
+               class="file-upload-input"
+               OnChange="OnFilesSelected"
+               multiple="@Multiple"
+               accept="@AcceptAttribute"
+               disabled="@isUploading" />
+
+    @if (isUploading)
+    {
+        <div class="file-upload-status">Uploading...</div>
+    }
+</div>
+

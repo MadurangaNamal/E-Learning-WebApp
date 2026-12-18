@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ELearning.Application.DTOs;
+namespace ELearning.Application.Models;
 
-public class ChangePasswordDto
+public class ChangePasswordModel
 {
     [Required(ErrorMessage = "Current password is required.")]
     public string CurrentPassword { get; set; } = string.Empty;

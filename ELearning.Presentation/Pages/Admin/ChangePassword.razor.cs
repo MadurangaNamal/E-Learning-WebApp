@@ -1,4 +1,4 @@
-using ELearning.Application.DTOs;
+using ELearning.Application.Models;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 using Radzen;
@@ -8,14 +8,14 @@ namespace ELearning.Presentation.Pages.Admin;
 
 public partial class ChangePassword
 {
-    private ChangePasswordDto model = new();
+    private ChangePasswordModel model = new();
     private bool isSaving;
     private string email = string.Empty;
     private static readonly string[] FieldOrder =
     {
-        nameof(ChangePasswordDto.CurrentPassword),
-        nameof(ChangePasswordDto.NewPassword),
-        nameof(ChangePasswordDto.ConfirmPassword)
+        nameof(ChangePasswordModel.CurrentPassword),
+        nameof(ChangePasswordModel.NewPassword),
+        nameof(ChangePasswordModel.ConfirmPassword)
     };
 
 

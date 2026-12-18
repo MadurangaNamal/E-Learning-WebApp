@@ -1,5 +1,4 @@
 using ELearning.Application.DTOs;
-using ELearning.Application.Services;
 using Microsoft.AspNetCore.Components;
 using Radzen;
 using System.Security.Claims;
@@ -8,13 +7,8 @@ namespace ELearning.Presentation.Pages.courses;
 
 public partial class Courses
 {
-    [Inject]
-    private ICourseService courseService { get; set; } = default!;
-
-    [Inject]
-    private IEnrollmentService enrollmentService { get; set; } = default!;
     private IReadOnlyList<CourseDto>? courses;
-
+    private IReadOnlySet<int> enrolledIds = new HashSet<int>();
     private string currentUserEmail = default!;
 
     protected override async Task OnInitializedAsync()
@@ -34,7 +28,10 @@ public partial class Courses
     {
         try
         {
-            courses = await courseService.GetPublishedCoursesAsync();
+            courses = await CourseService.GetPublishedCoursesAsync();
+
+            if (!string.IsNullOrEmpty(currentUserEmail))
+                enrolledIds = await EnrollmentService.GetEnrolledCourseIdsAsync(currentUserEmail);
         }
         catch (Exception ex)
         {
@@ -61,7 +58,7 @@ public partial class Courses
     {
         try
         {
-            await enrollmentService.EnrollAsync(courseId, currentUserEmail);
+            await EnrollmentService.EnrollAsync(courseId, currentUserEmail);
 
             NotificationService.Notify(new NotificationMessage
             {
